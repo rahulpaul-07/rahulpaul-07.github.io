@@ -1,6 +1,6 @@
 # rahulpaul-07.github.io
 
-Personal portfolio. Next.js (App Router), Tailwind CSS v4 and Motion, exported as a static site and deployed to GitHub Pages.
+Personal portfolio, organised around three lenses: product, engineering and security. Next.js (App Router), Tailwind CSS v4 and Motion, exported as a static site and deployed to GitHub Pages.
 
 ## Run locally
 
@@ -39,11 +39,11 @@ src/
 npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 ```
 
-It lands in `src/components/ui/`. Recolour it with the tokens in `globals.css` (`phosphor`, `amber`, `panel`, `line`, `ink`, `muted`).
+It lands in `src/components/ui/`. Recolour it with the tokens in `globals.css` (`phosphor`, `amber`, `sky`, `coral`, `panel`, `line`, `ink`, `bright`, `muted`). `sky`, `phosphor` and `coral` mark the product, engineering and security lenses.
 
 ## Credits
 
-The flickering grid, hyper text, magic card, border beam, dock, scroll progress, animated beam, number ticker, Safari frame and dotted map components are adapted from [Magic UI](https://magicui.design) (MIT), which is also published on 21st.dev. Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
+The magic card, border beam, dock, scroll progress, animated beam, number ticker, Safari frame and dotted map components are adapted from [Magic UI](https://magicui.design) (MIT), which is also published on 21st.dev. Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
 
 ## Deployment
 

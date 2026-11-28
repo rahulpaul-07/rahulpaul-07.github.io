@@ -19,13 +19,13 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" command="mail rahul" title="Contact">
+    <Section id="contact" command="mail rahul" title="Let's talk">
       <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
       <div>
       <p className="max-w-[58ch] text-[1.05rem]">
-        I&apos;m open to software engineering, machine learning, quant and security roles: internships
-        from January to June 2027, and full-time positions after I graduate in 2027. Email is the
-        fastest way to reach me.
+        I&apos;m looking for Associate Product Manager roles, and for software engineering, machine
+        learning and security roles: internships from January to June 2027, and full-time positions
+        after I graduate in 2027. Email is the fastest way to reach me.
       </p>
 
       <div className="mt-10 flex flex-wrap items-center gap-4">

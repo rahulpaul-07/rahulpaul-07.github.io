@@ -5,13 +5,13 @@ const site = "https://rahulpaul-07.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: "Rahul Paul",
+  title: "Rahul Paul · Product-minded engineer",
   description:
-    "Computer Science (Cyber Security) undergraduate building at the intersection of machine learning, web engineering and security. Open to internships from January 2027.",
+    "Rahul Paul: product-minded engineer with a software and security background. Case studies on what each product was for, the decisions behind it and how it was measured. Open to APM and engineering roles.",
   authors: [{ name: "Rahul Paul" }],
   openGraph: {
-    title: "Rahul Paul",
-    description: "ML, full-stack and security projects by Rahul Paul.",
+    title: "Rahul Paul · Product-minded engineer",
+    description: "Product case studies backed by software and security engineering.",
     url: site,
     type: "website",
     images: [{ url: "/assets/og.png", width: 1200, height: 630, alt: "Rahul Paul" }],
@@ -34,14 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap"
-        />
-        {/* Runs before first paint so the boot screen never flashes on repeat visits */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('rp-booted')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booted')}catch(e){}",
-          }}
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap"
         />
       </head>
       <body>{children}</body>

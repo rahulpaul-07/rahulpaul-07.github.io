@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
-import { moreRepos, projects, type Project } from "@/data/portfolio";
+import { lenses, moreRepos, projects, type Lens, type Project } from "@/data/portfolio";
 import { asset, cn } from "@/lib/utils";
 import { Section } from "./section";
 import { MagicCard } from "./ui/magic-card";
@@ -13,6 +13,7 @@ import { Metric } from "./metric";
 import { Safari } from "./ui/safari";
 import { GithubActivity } from "./github-activity";
 import { OPEN_PROJECT_EVENT } from "@/lib/events";
+import { LensTag } from "./lens-tag";
 
 function Thumb({ src, name, className }: { src: string; name: string; className?: string }) {
   const [broken, setBroken] = useState(false);
@@ -33,38 +34,69 @@ function Thumb({ src, name, className }: { src: string; name: string; className?
 function Card({ p, onOpen }: { p: Project; onOpen: (p: Project, el: HTMLElement) => void }) {
   const big = p.size === "lg";
   return (
-    <motion.li layoutId={`card-${p.id}`} className={cn("list-none rounded-xl", big ? "md:col-span-2 lg:col-span-4 lg:row-span-2" : "lg:col-span-2")}>
+    <motion.li
+      layout
+      layoutId={`card-${p.id}`}
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      className={cn("list-none rounded-2xl", p.size !== "md" && "md:col-span-2")}
+    >
       <MagicCard
-        className="h-full rounded-xl"
+        className="h-full rounded-2xl"
         gradientSize={260}
-        gradientColor="rgb(125 255 179 / 0.06)"
-        gradientFrom="#7dffb3"
+        gradientColor="rgb(138 180 255 / 0.06)"
+        gradientFrom="#8ab4ff"
         gradientTo="#2f7a57"
       >
         <button
           type="button"
           onClick={(e) => onOpen(p, e.currentTarget)}
           aria-haspopup="dialog"
-          className="flex h-full w-full flex-col p-5 text-left sm:p-6"
+          className={cn("group flex h-full w-full flex-col p-5 text-left sm:p-6", big && "md:grid md:grid-cols-[1.1fr_1fr] md:gap-8")}
         >
-          {p.diagram === "recon" && <ReconDiagram className="mb-4 hidden sm:flex" />}
-          {p.image && !big && <Thumb src={p.image} name={p.name} className="mb-5 aspect-[16/9] opacity-80 transition-opacity group-hover:opacity-100" />}
+          <span className="flex flex-col">
+            <span className="flex flex-wrap items-center gap-2">
+              {p.lenses.map((l) => (
+                <LensTag key={l} lens={l} />
+              ))}
+              {p.period && <span className="ml-auto font-mono text-[0.68rem] text-muted">{p.period}</span>}
+            </span>
+            <span className={cn("mt-4 font-display font-semibold tracking-[-0.01em] text-bright group-hover:text-phosphor", big ? "text-2xl sm:text-3xl" : "text-xl")}>
+              {p.name}
+            </span>
+            <span className="mt-3 text-[0.95rem] text-muted">{p.problem}</span>
+            <span className="mt-4 text-[0.82rem] text-ink">
+              <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-sky">Built for</span>
+              <span className="mx-2 text-line">·</span>
+              {p.builtFor}
+            </span>
+          </span>
 
-          {p.period && <span className="font-mono text-[0.68rem] text-muted">{p.period}</span>}
-          <span className={cn("mt-1 font-mono text-ink group-hover:text-phosphor", big ? "text-2xl" : "text-lg")}>{p.name}</span>
-          <span className="mt-2 text-[0.95rem] text-muted">{p.tagline}</span>
-
-          <span className="mt-auto flex items-end justify-between gap-4 pt-6">
-            {p.metric ? (
-              <Metric metric={p.metric} size={big ? "lg" : "md"} />
-            ) : (
-              <span className="font-mono text-[0.7rem] text-muted">{p.stack.slice(0, 3).join(", ")}</span>
-            )}
-            <span className="shrink-0 font-mono text-[0.72rem] text-phosphor-dim group-hover:text-phosphor">details</span>
+          <span className="mt-auto flex flex-col pt-6">
+            {big && p.diagram === "recon" && <ReconDiagram className="mb-4 hidden md:flex" />}
+            {p.image && !big && <Thumb src={p.image} name={p.name} className="mb-5 aspect-[16/9] opacity-80 transition-opacity group-hover:opacity-100" />}
+            <span className="flex items-end justify-between gap-4 border-t border-line pt-4">
+              {p.metric ? (
+                <Metric metric={p.metric} size={big ? "lg" : "md"} />
+              ) : (
+                <span className="font-mono text-[0.7rem] text-muted">{p.stack.slice(0, 3).join(", ")}</span>
+              )}
+              <span className="shrink-0 font-mono text-[0.72rem] text-phosphor-dim group-hover:text-phosphor">read case study</span>
+            </span>
           </span>
         </button>
       </MagicCard>
     </motion.li>
+  );
+}
+
+function Block({ label, tone = "text-muted", children }: { label: string; tone?: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-8">
+      <p className={cn("font-mono text-[0.7rem] uppercase tracking-[0.14em]", tone)}>{label}</p>
+      <div className="mt-3">{children}</div>
+    </div>
   );
 }
 
@@ -106,11 +138,11 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`dlg-${p.id}`}
-        className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-phosphor-dim bg-panel shadow-[0_0_80px_-20px_rgb(125_255_179/0.35)]"
+        className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-panel shadow-[0_0_80px_-20px_rgb(138_180_255/0.3)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-panel/95 px-5 py-3 font-mono text-[0.72rem] text-muted backdrop-blur sm:px-7">
           <span>
-            <span className="text-phosphor-dim">$</span> cat projects/{p.id}/README
+            <span className="text-phosphor-dim">$</span> cat case-studies/{p.id}.md
           </span>
           <button
             ref={closeRef}
@@ -124,13 +156,38 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
         </div>
 
         <div className="px-5 pb-7 pt-5 sm:px-7">
-          {p.period && <p className="font-mono text-[0.72rem] text-muted">{p.period}</p>}
-          <h3 id={`dlg-${p.id}`} className="mt-1 font-mono text-2xl text-ink">
+          <div className="flex flex-wrap items-center gap-2">
+            {p.lenses.map((l) => (
+              <LensTag key={l} lens={l} />
+            ))}
+            {p.period && <span className="ml-auto font-mono text-[0.72rem] text-muted">{p.period}</span>}
+          </div>
+          <h3 id={`dlg-${p.id}`} className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-bright">
             {p.name}
           </h3>
           <p className="mt-2 text-muted">{p.tagline}</p>
 
-          {p.metric && <Metric metric={p.metric} size="lg" className="mt-5" />}
+          <div className="mt-6 grid gap-4 rounded-xl border border-line bg-void/50 p-5 sm:grid-cols-[1fr_auto]">
+            <div>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-sky">The problem</p>
+              <p className="mt-2 text-bright">{p.problem}</p>
+              <p className="mt-3 text-[0.88rem] text-muted">
+                <span className="text-ink">Built for:</span> {p.builtFor}
+              </p>
+            </div>
+            {p.metric && <Metric metric={p.metric} size="lg" className="sm:min-w-[11rem] sm:border-l sm:border-line sm:pl-5" />}
+          </div>
+
+          <Block label="Key product decisions" tone="text-sky">
+            <ol className="space-y-3">
+              {p.decisions.map((d, i) => (
+                <li key={d.slice(0, 24)} className="flex gap-3">
+                  <span className="mt-[0.1rem] font-mono text-[0.75rem] text-sky">{i + 1}.</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ol>
+          </Block>
 
           {p.diagram === "recon" &&
             (settled ? (
@@ -148,7 +205,8 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
             />
           )}
 
-          <ul className="mt-6 space-y-3">
+          <Block label="How it's built and measured" tone="text-phosphor">
+          <ul className="space-y-3">
             {p.points.map((pt) => (
               <li key={pt.slice(0, 24)} className="flex gap-3">
                 <span aria-hidden="true" className="mt-[0.3rem] font-mono text-[0.75rem] text-phosphor-dim">
@@ -158,6 +216,7 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
               </li>
             ))}
           </ul>
+          </Block>
 
           <ul className="mt-6 flex flex-wrap gap-2 font-mono text-[0.7rem]" aria-label="Tech stack">
             {p.stack.map((s) => (
@@ -193,6 +252,8 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
 
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<"all" | Lens>("all");
+  const shown = filter === "all" ? projects : projects.filter((p) => p.lenses.includes(filter));
   const opener = useRef<HTMLElement | null>(null);
 
   const open = useCallback((p: Project, el: HTMLElement | null) => {
@@ -210,7 +271,10 @@ export function Projects() {
   useEffect(() => {
     const onOpen = (e: Event) => {
       const p = projects.find((x) => x.id === (e as CustomEvent<string>).detail);
-      if (p) open(p, null);
+      if (p) {
+        setFilter("all");
+        open(p, null);
+      }
     };
     window.addEventListener(OPEN_PROJECT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpen);
@@ -218,17 +282,42 @@ export function Projects() {
 
   return (
     <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 380, damping: 36 }}>
-      <Section id="projects" command="ls -l projects/" title="Projects">
-        <ul className="grid auto-rows-auto gap-4 md:grid-cols-2 lg:grid-cols-6">
-          {projects.map((p) => (
-            <Card key={p.id} p={p} onOpen={open} />
-          ))}
-        </ul>
+      <Section
+        id="projects"
+        command="ls -l case-studies/"
+        title="Case studies"
+        intro="Each one starts with who it's for and what problem it solves, then the decisions that shaped it, then the engineering and security work that makes it hold up. Filter by the lens you care about."
+      >
+        <div role="group" aria-label="Filter case studies by lens" className="mb-6 flex flex-wrap gap-2">
+          {(["all", ...(Object.keys(lenses) as Lens[])] as const).map((f) => {
+            const count = f === "all" ? projects.length : projects.filter((p) => p.lenses.includes(f)).length;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={filter === f}
+                onClick={() => setFilter(f)}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 font-mono text-[0.74rem] transition-colors",
+                  filter === f ? "border-bright bg-bright text-void" : "border-line text-muted hover:border-ink hover:text-ink"
+                )}
+              >
+                {f === "all" ? "All" : lenses[f].label}
+                <span className="ml-1.5 opacity-60">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <motion.ul layout className="grid gap-4 md:grid-cols-2">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {shown.map((p) => (
+              <Card key={p.id} p={p} onOpen={open} />
+            ))}
+          </AnimatePresence>
+        </motion.ul>
 
         <div className="mt-16">
-          <p className="font-mono text-[0.75rem] text-muted">
-            <span className="text-phosphor-dim">$</span> ls ~/github --more
-          </p>
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">More on GitHub</p>
           <ul className="mt-4 grid gap-x-10 divide-y divide-line border-y border-line md:grid-cols-2 md:divide-y-0">
             {moreRepos.map((r) => (
               <li key={r.name} className="md:border-b md:border-line">

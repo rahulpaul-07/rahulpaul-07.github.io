@@ -8,7 +8,7 @@ const ICONS = { trophy: Trophy, earth: Earth, radar: Radar, library: Library } a
 
 export function Interests() {
   return (
-    <Section id="interests" command="ls ~/interests/" title="Beyond the code">
+    <Section id="interests" command="ls ~/interests/" title="Beyond work">
       <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
         <ul className="grid gap-4 sm:grid-cols-2">
           {interests.map((group) => {
@@ -25,7 +25,7 @@ export function Interests() {
                   <div className="p-5">
                     <div className="flex items-center gap-3">
                       <Icon className="h-4 w-4 text-phosphor" aria-hidden="true" />
-                      <h3 className="font-mono text-[0.9rem] text-ink">{group.title}</h3>
+                      <h3 className="font-mono text-[0.9rem] text-bright">{group.title}</h3>
                     </div>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {group.items.map((item) => (

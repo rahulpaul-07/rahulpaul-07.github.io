@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { sections } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { OPEN_PALETTE_EVENT } from "@/lib/events";
+import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT } from "@/lib/events";
 
-// A tmux-style status bar. Each section is a numbered "window";
-// pressing its number on the keyboard jumps there, just like tmux.
+// Top navigation. Each section is numbered, and pressing its number on the keyboard
+// jumps there (a leftover from the tmux-style bar this replaced).
 export function StatusBar() {
-  const [active, setActive] = useState("about");
+  const [active, setActive] = useState("");
   const [time, setTime] = useState("");
 
   // Highlight whichever section is currently in the middle of the screen.
@@ -51,39 +51,51 @@ export function StatusBar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-void/85 font-mono text-[0.72rem] backdrop-blur">
-      <nav aria-label="Sections" className="mx-auto flex h-10 max-w-6xl items-center gap-4 px-5 sm:px-8">
-        <a href="#top" className="shrink-0 bg-phosphor px-1.5 text-void">
-          [rp]
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-void/80 backdrop-blur-md">
+      <nav aria-label="Sections" className="mx-auto flex h-14 max-w-6xl items-center gap-5 px-5 sm:px-8">
+        <a href="#top" className="shrink-0 font-display text-[0.98rem] font-semibold tracking-[-0.01em] text-bright">
+          Rahul Paul
         </a>
-        <ul className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+        <ul className="flex min-w-0 gap-0.5 overflow-x-auto text-[0.84rem] [scrollbar-width:none]">
           {sections.map((s, i) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
                 aria-current={active === s.id ? "true" : undefined}
                 className={cn(
-                  "block whitespace-nowrap px-2 py-0.5 transition-colors",
-                  active === s.id ? "text-phosphor glow" : "text-muted hover:text-ink"
+                  "block whitespace-nowrap rounded-md px-2.5 py-1 transition-colors",
+                  active === s.id ? "bg-line/60 text-bright" : "text-muted hover:text-ink"
                 )}
               >
-                {i}:{s.label}
-                {active === s.id ? "*" : ""}
+                <span aria-hidden="true" className="mr-1 font-mono text-[0.64rem] text-phosphor-dim">
+                  {i}
+                </span>
+                {s.label}
               </a>
             </li>
           ))}
         </ul>
-        <span className="ml-auto hidden shrink-0 text-muted md:inline">
+        <span className="ml-auto hidden shrink-0 font-mono text-[0.7rem] text-muted lg:inline">
           blr {time || "--:--"} IST
         </span>
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-          className="ml-auto shrink-0 rounded border border-line px-2 py-0.5 text-muted transition-colors hover:border-phosphor hover:text-phosphor md:ml-0"
-          aria-label="Open command palette"
-        >
-          ctrl k
-        </button>
+        <div className="ml-auto flex shrink-0 gap-1.5 font-mono text-[0.7rem] lg:ml-0">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(FOCUS_TERMINAL_EVENT))}
+            className="hidden rounded border border-line px-2 py-0.5 text-muted transition-colors hover:border-phosphor hover:text-phosphor sm:block"
+            aria-label="Open the terminal"
+          >
+            / shell
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+            className="rounded border border-line px-2 py-0.5 text-muted transition-colors hover:border-phosphor hover:text-phosphor"
+            aria-label="Open command palette"
+          >
+            ctrl k
+          </button>
+        </div>
       </nav>
     </header>
   );

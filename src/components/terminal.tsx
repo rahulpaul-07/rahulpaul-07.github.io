@@ -5,11 +5,10 @@ import { about, interests, music, person, projects, sections, skills } from "@/d
 import { asset } from "@/lib/utils";
 import { BorderBeam } from "./ui/border-beam";
 import {
-  FOCUS_TERMINAL_EVENT,
+  CLOSE_TERMINAL_EVENT,
   MATRIX_EVENT,
   OPEN_PALETTE_EVENT,
   PLAY_MUSIC_EVENT,
-  onBootDone,
   openProject,
   scrollToSection,
 } from "@/lib/events";
@@ -29,7 +28,7 @@ function Nmap() {
     ["5432/tcp", "sql / sqlalchemy"],
     ["8888/tcp", "pytorch (distillation, int8)"],
     ["9090/tcp", "security (sandboxing, threat detection)"],
-    ["1337/tcp", "hiring (internship jan – jun 2027, full-time 2027)"],
+    ["1337/tcp", "hiring (apm + engineering; internship jan – jun 2027, full-time 2027)"],
   ];
   return (
     <div>
@@ -58,9 +57,9 @@ function Neofetch() {
     ["study", "B.E. CSE (Cyber Security), MSRIT"],
     ["cgpa", "9.52 / 10"],
     ["last", "Project Intern, Samsung PRISM"],
-    ["focus", "backend, ML, security tooling"],
+    ["focus", "product, backend, security"],
     ["leetcode", "Knight, max 1858 (top 6.13%)"],
-    ["status", "open: internships + full-time", true],
+    ["status", "open: APM + engineering roles", true],
   ];
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
@@ -90,7 +89,8 @@ const COMMANDS: Record<string, string> = {
   about: "who I am",
   "ls": "list projects",
   "open <project>": "jump to a project and expand it",
-  "cd <section>": "go to about, work, projects, skills, contact",
+  "cd <section>": "go to about, approach, work, projects, skills, contact",
+  exit: "close the shell",
   skills: "print the skill tree",
   interests: "what I do away from the keyboard",
   music: "play my playlist",
@@ -199,7 +199,8 @@ function run(raw: string, history: string[]): React.ReactNode | "CLEAR" {
     case "sudo":
       return <p className="text-amber">rahul is not in the sudoers file. This incident will be reported.</p>;
     case "exit":
-      return <p className="text-muted">Nowhere to go. Try contact instead.</p>;
+      setTimeout(() => window.dispatchEvent(new Event(CLOSE_TERMINAL_EVENT)), 250);
+      return <p className="text-muted">logout</p>;
     case "clear":
       return "CLEAR";
     case "interests":
@@ -291,12 +292,8 @@ export function Terminal() {
       });
       timers.push(setTimeout(finish, 700 + word.length * 70 + 250));
     };
-    // Start typing only once the boot screen has cleared, so the visitor sees it.
-    const unsubscribe = onBootDone(start);
-    return () => {
-      unsubscribe();
-      timers.forEach(clearTimeout);
-    };
+    start();
+    return () => timers.forEach(clearTimeout);
   }, [push]);
 
   // Keep the newest output in view, scrolling the terminal only, never the page.
@@ -305,26 +302,10 @@ export function Terminal() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [lines]);
 
-  // "/" focuses the terminal from anywhere on the page.
+  // Focus the prompt as soon as the drawer opens and the boot has finished.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const typing = (e.target as HTMLElement)?.tagName === "INPUT";
-      if (e.key === "/" && !typing) {
-        e.preventDefault();
-        inputRef.current?.focus({ preventScroll: false });
-      }
-    };
-    const onFocusRequest = () => {
-      scrollToSection("top");
-      setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 300);
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener(FOCUS_TERMINAL_EVENT, onFocusRequest);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener(FOCUS_TERMINAL_EVENT, onFocusRequest);
-    };
-  }, []);
+    if (!booting) inputRef.current?.focus({ preventScroll: true });
+  }, [booting]);
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {
@@ -365,14 +346,14 @@ export function Terminal() {
       <div className="flex items-center justify-between border-b border-line px-4 py-2 text-muted">
         <span>zsh: rahul@portfolio</span>
         <span className="hidden sm:inline">
-          press <kbd className="text-phosphor">/</kbd> to type
+          <kbd className="text-phosphor">esc</kbd> to close
         </span>
       </div>
 
       <div
         ref={screenRef}
         onClick={() => inputRef.current?.focus()}
-        className="h-[22rem] cursor-text overflow-y-auto px-4 py-3"
+        className="h-[min(22rem,50svh)] cursor-text overflow-y-auto px-4 py-3"
         role="log"
         aria-live="polite"
         aria-label="Interactive terminal output"
@@ -401,7 +382,7 @@ export function Terminal() {
             spellCheck={false}
             autoCapitalize="off"
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent text-ink caret-phosphor outline-none focus-visible:outline-none"
+            className="terminal-input min-w-0 flex-1 bg-transparent text-ink caret-phosphor outline-none"
           />
         </label>
       </div>
