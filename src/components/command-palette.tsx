@@ -174,7 +174,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="relative w-full max-w-xl overflow-hidden rounded-xl border border-line bg-panel shadow-[0_0_80px_-20px_rgb(125_255_179/0.35)]"
+            className="relative w-full max-w-xl overflow-hidden rounded-xl border border-line bg-panel shadow-[0_0_80px_-20px_rgb(255_140_89/0.35)]"
             onKeyDown={onKeyDown}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">

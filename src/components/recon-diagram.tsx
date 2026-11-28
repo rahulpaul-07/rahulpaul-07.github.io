@@ -22,7 +22,7 @@ function Node({
         ref={nodeRef}
         className={cn(
           "z-10 flex h-11 w-11 items-center justify-center rounded-xl border bg-void",
-          tone === "phosphor" && "h-14 w-14 border-phosphor/60 text-phosphor shadow-[0_0_24px_-4px_rgb(125_255_179/0.5)]",
+          tone === "phosphor" && "h-14 w-14 border-phosphor/60 text-phosphor shadow-[0_0_24px_-4px_rgb(255_140_89/0.5)]",
           tone === "amber" && "border-amber/40 text-amber",
           tone === "ink" && "border-line text-ink"
         )}
@@ -44,7 +44,7 @@ export function ReconDiagram({ className }: { className?: string }) {
   const matched = useRef<HTMLDivElement>(null);
   const exceptions = useRef<HTMLDivElement>(null);
 
-  const beam = { containerRef: container, pathColor: "#16262b", pathOpacity: 1, gradientStartColor: "#7dffb3", gradientStopColor: "#2f7a57" };
+  const beam = { containerRef: container, pathColor: "#24211d", pathOpacity: 1, gradientStartColor: "#ff8c59", gradientStopColor: "#8a4a2e" };
 
   return (
     <div
@@ -75,7 +75,7 @@ export function ReconDiagram({ className }: { className?: string }) {
         curvature={30}
         duration={4}
         delay={2}
-        gradientStartColor="#ffb454"
+        gradientStartColor="#f1eee8"
         gradientStopColor="#7a5520"
       />
     </div>

@@ -4,11 +4,11 @@
 export const person = {
   name: "Rahul Paul",
   role: "Computer Science (Cyber Security) undergraduate",
-  headline: "Product‑minded engineer.", // non-breaking hyphen keeps it on one line
+  headline: "A product-minded engineer",
   summary:
     "I start from the person a product fails, decide what 'working' means before I build, and ship with the failure modes designed in. Seven projects shipped end to end, each with a number that says whether it works.",
   location: "Bengaluru, India",
-  status: "Open to APM and engineering roles · 2027",
+  status: "Open to APM and engineering roles, 2027",
   email: "rpaul1b78@gmail.com",
   phone: "+91 91631 30524",
   links: {
@@ -23,7 +23,15 @@ export const about = [
   "My engineering and security background is how I turn those decisions into things that run. I set the success metric first, wire it into CI so a regression fails the build, and publish the numbers, including the ones that don't flatter me. I'm looking for Associate Product Manager roles and software and security engineering roles: internships from January to June 2027, and full-time positions after I graduate in 2027.",
 ];
 
-// Rendered in the hero as the "at a glance" card
+// The strip of headline numbers under the hero. `accent` is drawn in the accent colour.
+export const stats = [
+  { value: "7", accent: "", label: "projects shipped end to end, six with live demos" },
+  { value: "0.85", accent: "", label: "address-fact recall in Saathi, up from 0.70" },
+  { value: "407→21", accent: "", label: "false positives in DNSentinel, at the same recall" },
+  { value: "6.8", accent: "×", label: "smaller on-device model at Samsung PRISM" },
+];
+
+// Rendered in the about section as the "at a glance" list
 export const glance = [
   { k: "Available", v: "Internships Jan – Jun 2027, full-time 2027" },
   { k: "Last role", v: "Project Intern, Samsung PRISM" },
@@ -35,10 +43,25 @@ export const glance = [
 
 // The three ways of looking at a problem that the site is organised around
 export type Lens = "product" | "engineering" | "security";
-export const lenses: Record<Lens, { label: string; blurb: string }> = {
-  product: { label: "Product", blurb: "Who is this for, what does success look like, and what are we trading away?" },
-  engineering: { label: "Engineering", blurb: "Can it run fast, stay up when a dependency doesn't, and prove it in CI?" },
-  security: { label: "Security", blurb: "How will it be attacked or misused, and what happens when it is wrong?" },
+export const lenses: Record<Lens, { label: string; blurb: string; title: string; example: string }> = {
+  product: {
+    label: "Product",
+    blurb: "Who is this for, what does success look like, and what are we trading away?",
+    title: "Find the real problem.",
+    example: "Saathi doesn't try to translate better. It makes sure the gate number survives the translation.",
+  },
+  engineering: {
+    label: "Engineering",
+    blurb: "Can it run fast, stay up when a dependency doesn't, and prove it in CI?",
+    title: "Make it hold up.",
+    example: "The reconciliation engine fails its own build if measured accuracy moves.",
+  },
+  security: {
+    label: "Security",
+    blurb: "How will it be attacked or misused, and what happens when it is wrong?",
+    title: "Assume it will go wrong.",
+    example: "DNSentinel's block rules expire after 24 hours, so one false positive can't take the network down.",
+  },
 };
 
 // "How I build": each principle is backed by something I actually shipped

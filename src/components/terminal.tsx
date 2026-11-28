@@ -342,7 +342,7 @@ export function Terminal() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-line bg-panel/90 font-mono text-[0.78rem] leading-relaxed shadow-[0_0_60px_-20px_rgb(125_255_179/0.25)]">
+    <div className="term relative overflow-hidden rounded-lg border border-line bg-panel/90 font-mono text-[0.78rem] leading-relaxed shadow-[0_0_60px_-20px_rgb(125_255_179/0.25)]">
       <div className="flex items-center justify-between border-b border-line px-4 py-2 text-muted">
         <span>zsh: rahul@portfolio</span>
         <span className="hidden sm:inline">

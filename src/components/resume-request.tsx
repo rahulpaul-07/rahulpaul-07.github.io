@@ -98,7 +98,7 @@ export function ResumeRequest() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.18 }}
-            className="relative max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-panel p-6 shadow-[0_0_80px_-20px_rgb(138_180_255/0.3)] sm:p-7"
+            className="relative max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-panel p-6 shadow-[0_0_80px_-20px_rgb(255_140_89/0.3)] sm:p-7"
           >
             <button
               type="button"

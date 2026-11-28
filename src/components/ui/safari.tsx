@@ -126,13 +126,13 @@ export function Safari({
         >
           <path
             d="M0 52H1202V741C1202 747.627 1196.63 753 1190 753H12C5.37258 753 0 747.627 0 741V52Z"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <path
             fillRule="evenodd"
             clipRule="evenodd"
             d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0L0 12Z"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <path
             fillRule="evenodd"
@@ -144,23 +144,23 @@ export function Safari({
             cx="27"
             cy="25"
             r="6"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <circle
             cx="47"
             cy="25"
             r="6"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <circle
             cx="67"
             cy="25"
             r="6"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <path
             d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"
-            className="fill-[#16262b]"
+            className="fill-[#24211d]"
           />
           <g className="mix-blend-luminosity">
             <path

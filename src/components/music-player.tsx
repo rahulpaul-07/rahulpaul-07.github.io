@@ -22,7 +22,7 @@ export function MusicPlayer() {
   const src = `https://www.youtube-nocookie.com/embed/videoseries?list=${music.playlistId}&index=${index ?? 1}&autoplay=1&rel=0`;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel/70">
+    <div className="flex h-full flex-col overflow-hidden rounded-sm border border-line bg-panel/70">
       <div className="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-[0.72rem] text-muted">
         <span>
           <span className="text-phosphor-dim">$</span> mpv ~/music/{music.title.toLowerCase()}
@@ -43,11 +43,11 @@ export function MusicPlayer() {
       {index === null ? (
         <div className="flex flex-1 flex-col justify-between gap-8 p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-phosphor/40 text-phosphor shadow-[0_0_24px_-6px_rgb(125_255_179/0.5)]">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-phosphor/40 text-phosphor">
               <AudioLines className="h-6 w-6" />
             </div>
             <div>
-              <p className="font-mono text-lg text-ink">{music.title}</p>
+              <p className="display text-[1.8rem] leading-none">{music.title}</p>
               <p className="text-[0.9rem] text-muted">
                 My YouTube playlist, {music.tracks} tracks and counting.
               </p>
@@ -58,14 +58,14 @@ export function MusicPlayer() {
             <button
               type="button"
               onClick={() => play(false)}
-              className="inline-flex items-center gap-2 rounded-md bg-phosphor px-3.5 py-2 text-void transition-shadow hover:shadow-[0_0_24px_rgb(125_255_179/0.5)]"
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-void transition-colors hover:bg-phosphor"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" /> Play
             </button>
             <button
               type="button"
               onClick={() => play(true)}
-              className="inline-flex items-center gap-2 rounded-md border border-line px-3.5 py-2 text-ink transition-colors hover:border-phosphor hover:text-phosphor"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-ink transition-colors hover:border-phosphor hover:text-phosphor"
             >
               <Shuffle className="h-3.5 w-3.5" aria-hidden="true" /> Shuffle
             </button>

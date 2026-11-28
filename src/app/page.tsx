@@ -9,24 +9,23 @@ import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Contact } from "@/components/contact";
 import { Interests } from "@/components/interests";
-import { SiteDock } from "@/components/site-dock";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { CommandPalette } from "@/components/command-palette";
 import { MatrixRain } from "@/components/matrix-rain";
 
 export default function Home() {
   return (
-    <div className="relative overflow-x-clip">
+    <div className="grain relative overflow-x-clip">
       <a
         href="#about"
-        className="sr-only z-[70] bg-phosphor px-3 py-2 font-mono text-void focus:not-sr-only focus:fixed focus:left-3 focus:top-16"
+        className="sr-only z-[70] bg-phosphor px-3 py-2 font-mono text-void focus:not-sr-only focus:fixed focus:left-3 focus:top-20"
       >
         Skip to content
       </a>
       <StatusBar />
-      <ScrollProgress className="top-14 z-50 h-px bg-none bg-phosphor" />
+      <ScrollProgress className="top-0 z-[55] h-0.5 bg-none bg-phosphor" />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <main className="relative z-10 mx-auto max-w-[78rem] px-5 sm:px-8">
         <Hero />
         <About />
         <Approach />
@@ -38,19 +37,19 @@ export default function Home() {
       </main>
 
       <footer className="relative z-10 border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5 pb-28 pt-8 font-mono text-[0.72rem] text-muted sm:px-8">
-          <p>
-            Rahul Paul · Bengaluru, India
-            <br />
-            <span className="text-muted/70">Built with Next.js, deployed to GitHub Pages.</span>
+        <div className="mx-auto flex max-w-[78rem] flex-wrap items-end justify-between gap-6 px-5 pb-10 pt-8 sm:px-8">
+          <p className="display text-[2rem] leading-none">
+            Rahul <em>Paul</em>
           </p>
-          <p className="self-end">
-            Keys: <span className="text-phosphor">/</span> terminal, <span className="text-phosphor">0–6</span> sections, <span className="text-phosphor">Ctrl K</span> commands
+          <p className="slate text-right text-muted">
+            Keys: <span className="text-phosphor">/</span> shell · <span className="text-phosphor">1–7</span> sections ·{" "}
+            <span className="text-phosphor">ctrl k</span> commands
+            <br />
+            Built with Next.js · deployed to GitHub Pages
           </p>
         </div>
       </footer>
 
-      <SiteDock />
       <CommandPalette />
       <TerminalDrawer />
       <ResumeRequest />

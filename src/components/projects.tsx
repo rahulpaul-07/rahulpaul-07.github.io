@@ -7,13 +7,13 @@ import { ArrowUpRight, X } from "lucide-react";
 import { lenses, moreRepos, projects, type Lens, type Project } from "@/data/portfolio";
 import { asset, cn } from "@/lib/utils";
 import { Section } from "./section";
-import { MagicCard } from "./ui/magic-card";
 import { ReconDiagram } from "./recon-diagram";
 import { Metric } from "./metric";
 import { Safari } from "./ui/safari";
 import { GithubActivity } from "./github-activity";
 import { OPEN_PROJECT_EVENT } from "@/lib/events";
 import { LensTag } from "./lens-tag";
+import { Reveal } from "./reveal";
 
 function Thumb({ src, name, className }: { src: string; name: string; className?: string }) {
   const [broken, setBroken] = useState(false);
@@ -31,63 +31,85 @@ function Thumb({ src, name, className }: { src: string; name: string; className?
   );
 }
 
-function Card({ p, onOpen }: { p: Project; onOpen: (p: Project, el: HTMLElement) => void }) {
-  const big = p.size === "lg";
+// Media for a row: the live product's screenshot in a browser frame, the reconciliation
+// flow diagram, or, when there is nothing to show, the headline number set large.
+function Media({ p }: { p: Project }) {
+  if (p.diagram === "recon")
+    return (
+      <div className="flex aspect-[16/10] items-center rounded-sm border border-line bg-panel/70 px-4">
+        <ReconDiagram className="w-full" />
+      </div>
+    );
+  if (p.image)
+    return (
+      <div className="overflow-hidden rounded-sm border border-line bg-panel">
+        <div className="flex items-center justify-between border-b border-line px-3 py-2">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-line" />
+            <span className="h-2 w-2 rounded-full bg-line" />
+            <span className="h-2 w-2 rounded-full bg-line" />
+          </span>
+          <span className="font-mono text-[0.66rem] text-muted">{new URL(p.links[0].href).host}</span>
+          <ArrowUpRight className="h-3 w-3 text-muted" aria-hidden="true" />
+        </div>
+        <Thumb src={p.image} name={p.name} className="aspect-[16/10] rounded-none border-0 opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
+      </div>
+    );
+  return (
+    <div className="flex aspect-[16/10] flex-col justify-end rounded-sm border border-line bg-panel/70 p-6">
+      {p.metric ? (
+        <Metric metric={p.metric} size="xl" />
+      ) : (
+        <>
+          <p className="display max-w-[18ch] text-[clamp(1.8rem,3vw,2.6rem)]">{p.tagline}</p>
+          <p className="mt-5 font-mono text-[0.75rem] text-muted">{p.stack.join(" · ")}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Card({ p, index, onOpen }: { p: Project; index: number; onOpen: (p: Project, el: HTMLElement) => void }) {
+  const flip = index % 2 === 1;
   return (
     <motion.li
       layout
-      layoutId={`card-${p.id}`}
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      className={cn("list-none rounded-2xl", p.size !== "md" && "md:col-span-2")}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="list-none border-b border-line py-14 first:pt-4"
     >
-      <MagicCard
-        className="h-full rounded-2xl"
-        gradientSize={260}
-        gradientColor="rgb(138 180 255 / 0.06)"
-        gradientFrom="#8ab4ff"
-        gradientTo="#2f7a57"
+      <button
+        type="button"
+        onClick={(e) => onOpen(p, e.currentTarget)}
+        aria-haspopup="dialog"
+        className="group grid w-full items-center gap-10 text-left lg:grid-cols-[1.15fr_1fr] lg:gap-16"
       >
-        <button
-          type="button"
-          onClick={(e) => onOpen(p, e.currentTarget)}
-          aria-haspopup="dialog"
-          className={cn("group flex h-full w-full flex-col p-5 text-left sm:p-6", big && "md:grid md:grid-cols-[1.1fr_1fr] md:gap-8")}
-        >
-          <span className="flex flex-col">
-            <span className="flex flex-wrap items-center gap-2">
-              {p.lenses.map((l) => (
-                <LensTag key={l} lens={l} />
-              ))}
-              {p.period && <span className="ml-auto font-mono text-[0.68rem] text-muted">{p.period}</span>}
-            </span>
-            <span className={cn("mt-4 font-display font-semibold tracking-[-0.01em] text-bright group-hover:text-phosphor", big ? "text-2xl sm:text-3xl" : "text-xl")}>
-              {p.name}
-            </span>
-            <span className="mt-3 text-[0.95rem] text-muted">{p.problem}</span>
-            <span className="mt-4 text-[0.82rem] text-ink">
-              <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-sky">Built for</span>
-              <span className="mx-2 text-line">·</span>
-              {p.builtFor}
+        <Reveal className={cn(flip && "lg:order-2")}>
+          <Media p={p} />
+        </Reveal>
+        <Reveal delay={0.1} className={cn("flex flex-col", flip && "lg:order-1")}>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-mono text-[0.78rem] text-phosphor">{String(index + 1).padStart(2, "0")}</span>
+            {p.lenses.map((l) => (
+              <LensTag key={l} lens={l} />
+            ))}
+            {p.period && <span className="slate ml-auto text-muted">{p.period}</span>}
+          </span>
+          <span className="display mt-5 text-[clamp(2.2rem,4vw,3.4rem)] transition-colors group-hover:text-phosphor">{p.name}</span>
+          <span className="mt-4 text-ink">{p.problem}</span>
+          <span className="mt-4 text-[0.9rem] text-muted">
+            <span className="slate mr-2 text-cream">Built for</span>
+            {p.builtFor}
+          </span>
+          <span className="mt-8 flex flex-wrap items-end justify-between gap-6">
+            {p.metric && (p.image || p.diagram) ? <Metric metric={p.metric} /> : <span />}
+            <span className="text-link text-[0.92rem]">
+              Explore the story <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </span>
-
-          <span className="mt-auto flex flex-col pt-6">
-            {big && p.diagram === "recon" && <ReconDiagram className="mb-4 hidden md:flex" />}
-            {big && p.image && !p.diagram && <Thumb src={p.image} name={p.name} className="mb-4 hidden aspect-[16/9] opacity-90 transition-opacity group-hover:opacity-100 md:block" />}
-            {p.image && !big && <Thumb src={p.image} name={p.name} className="mb-5 aspect-[16/9] opacity-80 transition-opacity group-hover:opacity-100" />}
-            <span className="flex items-end justify-between gap-4 border-t border-line pt-4">
-              {p.metric ? (
-                <Metric metric={p.metric} size={big ? "lg" : "md"} />
-              ) : (
-                <span className="font-mono text-[0.7rem] text-muted">{p.stack.slice(0, 3).join(", ")}</span>
-              )}
-              <span className="shrink-0 font-mono text-[0.72rem] text-phosphor-dim group-hover:text-phosphor">read case study</span>
-            </span>
-          </span>
-        </button>
-      </MagicCard>
+        </Reveal>
+      </button>
     </motion.li>
   );
 }
@@ -134,12 +156,13 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
         onClick={onClose}
       />
       <motion.div
-        layoutId={`card-${p.id}`}
-        onLayoutAnimationComplete={() => setSettled(true)}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 24 }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`dlg-${p.id}`}
-        className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-panel shadow-[0_0_80px_-20px_rgb(138_180_255/0.3)]"
+        className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-sm border border-line bg-panel shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-panel/95 px-5 py-3 font-mono text-[0.72rem] text-muted backdrop-blur sm:px-7">
           <span>
@@ -163,14 +186,14 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
             ))}
             {p.period && <span className="ml-auto font-mono text-[0.72rem] text-muted">{p.period}</span>}
           </div>
-          <h3 id={`dlg-${p.id}`} className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-bright">
+          <h3 id={`dlg-${p.id}`} className="display mt-4 text-[3rem]">
             {p.name}
           </h3>
           <p className="mt-2 text-muted">{p.tagline}</p>
 
-          <div className="mt-6 grid gap-4 rounded-xl border border-line bg-void/50 p-5 sm:grid-cols-[1fr_auto]">
+          <div className="mt-6 grid gap-4 rounded-sm border border-line bg-void/50 p-5 sm:grid-cols-[1fr_auto]">
             <div>
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-sky">The problem</p>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-phosphor">The problem</p>
               <p className="mt-2 text-bright">{p.problem}</p>
               <p className="mt-3 text-[0.88rem] text-muted">
                 <span className="text-ink">Built for:</span> {p.builtFor}
@@ -179,11 +202,11 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
             {p.metric && <Metric metric={p.metric} size="lg" className="sm:min-w-[11rem] sm:border-l sm:border-line sm:pl-5" />}
           </div>
 
-          <Block label="Key product decisions" tone="text-sky">
+          <Block label="Key product decisions" tone="text-cream">
             <ol className="space-y-3">
               {p.decisions.map((d, i) => (
                 <li key={d.slice(0, 24)} className="flex gap-3">
-                  <span className="mt-[0.1rem] font-mono text-[0.75rem] text-sky">{i + 1}.</span>
+                  <span className="mt-[0.1rem] font-mono text-[0.75rem] text-phosphor">{i + 1}.</span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -236,7 +259,7 @@ function Detail({ p, onClose }: { p: Project; onClose: () => void }) {
                 rel="noreferrer"
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-3 py-2 transition-colors",
-                  i === 0 ? "bg-phosphor text-void hover:shadow-[0_0_24px_rgb(125_255_179/0.5)]" : "border border-line text-ink hover:border-phosphor hover:text-phosphor"
+                  i === 0 ? "bg-phosphor text-void hover:shadow-[0_0_24px_rgb(255_140_89/0.5)]" : "border border-line text-ink hover:border-phosphor hover:text-phosphor"
                 )}
               >
                 {l.label}
@@ -285,11 +308,13 @@ export function Projects() {
     <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 380, damping: 36 }}>
       <Section
         id="projects"
-        command="ls -l case-studies/"
-        title="Case studies"
-        intro="Each one starts with who it's for and what problem it solves, then the decisions that shaped it, then the engineering and security work that makes it hold up. Filter by the lens you care about."
+        label="Built, measured, put into the world"
+        title="Ideas need users."
+        italic="These found theirs."
+        intro="Each one starts with who it's for and the problem it solves, then the decisions that shaped it, then the engineering and security work that makes it hold up."
       >
-        <div role="group" aria-label="Filter case studies by lens" className="mb-6 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter case studies by lens" className="flex flex-wrap items-center gap-2">
+          <span className="slate mr-3 text-muted">Choose a lens</span>
           {(["all", ...(Object.keys(lenses) as Lens[])] as const).map((f) => {
             const count = f === "all" ? projects.length : projects.filter((p) => p.lenses.includes(f)).length;
             return (
@@ -299,26 +324,26 @@ export function Projects() {
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 font-mono text-[0.74rem] transition-colors",
-                  filter === f ? "border-bright bg-bright text-void" : "border-line text-muted hover:border-ink hover:text-ink"
+                  "rounded-full border px-4 py-1.5 text-[0.86rem] transition-colors",
+                  filter === f ? "border-cream bg-cream text-void" : "border-line text-muted hover:border-muted hover:text-bright"
                 )}
               >
-                {f === "all" ? "All" : lenses[f].label}
+                {f === "all" ? "All work" : lenses[f].label}
                 <span className="ml-1.5 opacity-60">{count}</span>
               </button>
             );
           })}
         </div>
-        <motion.ul layout className="grid gap-4 md:grid-cols-2">
+        <motion.ul layout className="mt-6 border-t border-line">
           <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((p) => (
-              <Card key={p.id} p={p} onOpen={open} />
+            {shown.map((p, i) => (
+              <Card key={p.id} p={p} index={i} onOpen={open} />
             ))}
           </AnimatePresence>
         </motion.ul>
 
         <div className="mt-16">
-          <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">More on GitHub</p>
+          <p className="slate text-muted">More ways I build</p>
           <ul className="mt-4 grid gap-x-10 divide-y divide-line border-y border-line md:grid-cols-2 md:divide-y-0">
             {moreRepos.map((r) => (
               <li key={r.name} className="md:border-b md:border-line">

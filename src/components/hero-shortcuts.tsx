@@ -1,6 +1,6 @@
 "use client";
 
-import { Command, FileText, SquareTerminal } from "lucide-react";
+import { ArrowUpRight, Command, FileText, SquareTerminal } from "lucide-react";
 import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT, requestResume } from "@/lib/events";
 
 // The engineer's way in: a real shell and a command palette, one key away.
@@ -22,11 +22,12 @@ export function HeroShortcuts() {
   );
 }
 
-export function RequestResumeButton({ className }: { className?: string }) {
+export function RequestResumeButton({ className, withArrow }: { className?: string; withArrow?: boolean }) {
   return (
     <button type="button" onClick={requestResume} className={className}>
-      <FileText className="h-4 w-4" aria-hidden="true" />
+      {!withArrow && <FileText className="h-4 w-4" aria-hidden="true" />}
       Request my résumé
+      {withArrow && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
     </button>
   );
 }

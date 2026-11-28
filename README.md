@@ -43,7 +43,7 @@ It lands in `src/components/ui/`. Recolour it with the tokens in `globals.css` (
 
 ## Credits
 
-The magic card, border beam, dock, scroll progress, animated beam, number ticker, Safari frame and dotted map components are adapted from [Magic UI](https://magicui.design) (MIT), which is also published on 21st.dev. Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
+The border beam, scroll progress, animated beam, number ticker, Safari frame and dotted map components are adapted from [Magic UI](https://magicui.design) (MIT), which is also published on 21st.dev. Brand icons are from [Simple Icons](https://simpleicons.org) (CC0).
 
 ## Deployment
 

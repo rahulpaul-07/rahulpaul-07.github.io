@@ -1,46 +1,21 @@
-import { Earth, Library, Radar, Trophy } from "lucide-react";
 import { interests } from "@/data/portfolio";
 import { Section } from "./section";
-import { MagicCard } from "./ui/magic-card";
 import { MusicPlayer } from "./music-player";
-
-const ICONS = { trophy: Trophy, earth: Earth, radar: Radar, library: Library } as const;
+import { Reveal } from "./reveal";
 
 export function Interests() {
   return (
-    <Section id="interests" command="ls ~/interests/" title="Beyond work">
-      <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {interests.map((group) => {
-            const Icon = ICONS[group.icon as keyof typeof ICONS];
-            return (
-              <li key={group.id} className="list-none">
-                <MagicCard
-                  className="h-full rounded-xl"
-                  gradientSize={220}
-                  gradientColor="rgb(125 255 179 / 0.06)"
-                  gradientFrom="#7dffb3"
-                  gradientTo="#2f7a57"
-                >
-                  <div className="p-5">
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-4 w-4 text-phosphor" aria-hidden="true" />
-                      <h3 className="font-mono text-[0.9rem] text-bright">{group.title}</h3>
-                    </div>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {group.items.map((item) => (
-                        <li key={item} className="rounded-full border border-line px-3 py-1 text-[0.85rem] text-muted">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </MagicCard>
-              </li>
-            );
-          })}
+    <Section id="interests" label="Off the clock" title="Beyond work." italic="Still curious.">
+      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <ul className="border-t border-line">
+          {interests.map((group, i) => (
+            <Reveal as="li" key={group.id} delay={i * 0.06} className="grid gap-3 border-b border-line py-7 sm:grid-cols-[4rem_10rem_1fr] sm:items-baseline">
+              <span className="font-mono text-[0.78rem] text-phosphor">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="display text-[1.9rem]">{group.title}</h3>
+              <p className="text-ink">{group.items.join(" · ")}</p>
+            </Reveal>
+          ))}
         </ul>
-
         <MusicPlayer />
       </div>
     </Section>

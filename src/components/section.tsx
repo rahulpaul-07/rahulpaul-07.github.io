@@ -1,49 +1,60 @@
 import { sections } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
-// Every section opens with a numbered eyebrow (the number is its keyboard shortcut),
-// a plain-language title and an optional one-line intro. The shell command that would
-// "print" the section stays as a quiet nod for anyone who uses the terminal.
+// Every section opens with a slate (orange square, number, name; the number is its
+// keyboard shortcut), a small label on the right, and a two-line serif headline whose
+// second line is italic. An optional intro sits to the right of the headline.
 export function Section({
   id,
-  command,
+  label,
   title,
+  italic,
   intro,
   children,
   className,
 }: {
   id: string;
-  command?: string;
+  label?: string;
   title: string;
-  intro?: string;
+  italic?: string;
+  intro?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
   const index = sections.findIndex((s) => s.id === id);
-  const label = sections[index]?.label ?? id;
+  const name = sections[index]?.label ?? id;
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative border-t border-line/70 py-20 sm:py-28", className)}>
-      <div className="flex items-baseline justify-between gap-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
-        <p>
-          {index >= 0 && <span className="text-phosphor">{String(index).padStart(2, "0")}</span>}
-          <span className="mx-2 text-line">/</span>
-          {label}
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative py-24 sm:py-32", className)}>
+      <div className="flex items-baseline justify-between gap-6 border-t border-line pt-6">
+        <p className="slate flex items-center gap-2 text-cream">
+          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-phosphor" />
+          {index >= 0 && <span>{String(index + 1).padStart(2, "0")} /</span>}
+          {name}
         </p>
-        {command && (
-          <p aria-hidden="true" className="hidden normal-case tracking-normal text-muted/60 md:block">
-            <span className="text-phosphor-dim">$</span> {command}
-          </p>
+        {label && <p className="slate hidden text-muted md:block">{label}</p>}
+      </div>
+
+      <div className={cn("mt-14 grid items-end gap-8", intro && "lg:grid-cols-[1.4fr_1fr]")}>
+        <Reveal>
+          <h2 id={`${id}-title`} className="display text-[clamp(2.8rem,6.4vw,5.4rem)]">
+            {title}
+            {italic && (
+              <>
+                <br />
+                <em>{italic}</em>
+              </>
+            )}
+          </h2>
+        </Reveal>
+        {intro && (
+          <Reveal delay={0.15} className="max-w-[40ch] text-[1.02rem] leading-relaxed text-ink lg:justify-self-end">
+            {intro}
+          </Reveal>
         )}
       </div>
-      <h2
-        id={`${id}-title`}
-        className="mt-4 max-w-[24ch] font-display text-3xl font-semibold tracking-[-0.02em] text-bright sm:text-[2.6rem] sm:leading-[1.1]"
-      >
-        {title}
-      </h2>
-      {intro && <p className="mt-4 max-w-[62ch] text-[1.05rem] text-muted">{intro}</p>}
-      <div className="mt-12">{children}</div>
+      <div className="mt-16">{children}</div>
     </section>
   );
 }
