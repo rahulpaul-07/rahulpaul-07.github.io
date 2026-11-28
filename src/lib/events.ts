@@ -6,6 +6,11 @@ export const CLOSE_TERMINAL_EVENT = "rp:close-terminal";
 export const MATRIX_EVENT = "rp:matrix";
 export const OPEN_PALETTE_EVENT = "rp:open-palette";
 export const PLAY_MUSIC_EVENT = "rp:play-music";
+export const REQUEST_RESUME_EVENT = "rp:request-resume";
+
+export function requestResume() {
+  window.dispatchEvent(new Event(REQUEST_RESUME_EVENT));
+}
 
 export function openProject(id: string) {
   document.getElementById("projects")?.scrollIntoView({ block: "start" });

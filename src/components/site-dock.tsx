@@ -2,10 +2,9 @@
 
 import { FileText, Mail, SquareTerminal } from "lucide-react";
 import { person } from "@/data/portfolio";
-import { asset } from "@/lib/utils";
 import { Dock, DockIcon } from "./ui/dock";
 import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./ui/brand-icons";
-import { FOCUS_TERMINAL_EVENT } from "@/lib/events";
+import { FOCUS_TERMINAL_EVENT, requestResume } from "@/lib/events";
 
 const itemClass =
   "flex h-full w-full items-center justify-center rounded-full text-muted transition-colors hover:bg-phosphor/10 hover:text-phosphor";
@@ -17,7 +16,6 @@ export function SiteDock() {
     { label: "LinkedIn", href: person.links.linkedin, icon: LinkedinIcon },
     { label: "LeetCode", href: person.links.leetcode, icon: LeetcodeIcon },
     { label: `Email ${person.email}`, href: `mailto:${person.email}`, icon: Mail },
-    { label: "Résumé (PDF)", href: asset(person.resume), icon: FileText },
   ];
 
   return (
@@ -53,6 +51,11 @@ export function SiteDock() {
             </a>
           </DockIcon>
         ))}
+        <DockIcon>
+          <button type="button" onClick={requestResume} aria-label="Request my résumé" title="Request my résumé" className={itemClass}>
+            <FileText className="h-5 w-5" />
+          </button>
+        </DockIcon>
       </Dock>
     </nav>
   );

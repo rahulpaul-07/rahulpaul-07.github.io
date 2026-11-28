@@ -75,6 +75,7 @@ function Card({ p, onOpen }: { p: Project; onOpen: (p: Project, el: HTMLElement)
 
           <span className="mt-auto flex flex-col pt-6">
             {big && p.diagram === "recon" && <ReconDiagram className="mb-4 hidden md:flex" />}
+            {big && p.image && !p.diagram && <Thumb src={p.image} name={p.name} className="mb-4 hidden aspect-[16/9] opacity-90 transition-opacity group-hover:opacity-100 md:block" />}
             {p.image && !big && <Thumb src={p.image} name={p.name} className="mb-5 aspect-[16/9] opacity-80 transition-opacity group-hover:opacity-100" />}
             <span className="flex items-end justify-between gap-4 border-t border-line pt-4">
               {p.metric ? (

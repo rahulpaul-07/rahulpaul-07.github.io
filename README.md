@@ -16,7 +16,7 @@ All text lives in `src/data/portfolio.ts`. Components only handle layout.
 
 Static files go in `public/`:
 
-- `public/Rahul_Paul_Resume.pdf`
+- No résumé PDF is published: visitors request one through the form in `src/components/resume-request.tsx`, which composes an email
 - `public/assets/og.png` (social preview, 1200x630)
 - `public/assets/*.jpg` (project screenshots referenced in the data file)
 

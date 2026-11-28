@@ -3,6 +3,7 @@ import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
 import { Approach } from "@/components/approach";
 import { TerminalDrawer } from "@/components/terminal-drawer";
+import { ResumeRequest } from "@/components/resume-request";
 import { Work } from "@/components/work";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
@@ -52,6 +53,7 @@ export default function Home() {
       <SiteDock />
       <CommandPalette />
       <TerminalDrawer />
+      <ResumeRequest />
       <MatrixRain />
     </div>
   );

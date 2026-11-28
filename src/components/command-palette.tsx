@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Copy, CornerDownLeft, FileText, FolderOpen, Hash, Music, Search, SquareTerminal } from "lucide-react";
 import { person, projects, sections } from "@/data/portfolio";
-import { asset, cn } from "@/lib/utils";
-import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT, PLAY_MUSIC_EVENT, openProject, scrollToSection } from "@/lib/events";
+import { cn } from "@/lib/utils";
+import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT, PLAY_MUSIC_EVENT, openProject, requestResume, scrollToSection } from "@/lib/events";
 
 type Item = {
   id: string;
@@ -38,7 +38,7 @@ function buildItems(): Item[] {
     { id: "l-gh", group: "Links", label: "GitHub", icon: ArrowUpRight, run: () => open(person.links.github) },
     { id: "l-li", group: "Links", label: "LinkedIn", icon: ArrowUpRight, run: () => open(person.links.linkedin) },
     { id: "l-lc", group: "Links", label: "LeetCode", icon: ArrowUpRight, run: () => open(person.links.leetcode) },
-    { id: "a-resume", group: "Actions", label: "Open résumé (PDF)", icon: FileText, run: () => open(asset(person.resume)) },
+    { id: "a-resume", group: "Actions", label: "Request my résumé", hint: "tailored to your role", icon: FileText, run: requestResume },
     {
       id: "a-email",
       group: "Actions",

@@ -1,7 +1,7 @@
 "use client";
 
-import { Command, SquareTerminal } from "lucide-react";
-import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT } from "@/lib/events";
+import { Command, FileText, SquareTerminal } from "lucide-react";
+import { FOCUS_TERMINAL_EVENT, OPEN_PALETTE_EVENT, requestResume } from "@/lib/events";
 
 // The engineer's way in: a real shell and a command palette, one key away.
 export function HeroShortcuts() {
@@ -19,5 +19,14 @@ export function HeroShortcuts() {
         commands <kbd className="text-phosphor">ctrl k</kbd>
       </button>
     </div>
+  );
+}
+
+export function RequestResumeButton({ className }: { className?: string }) {
+  return (
+    <button type="button" onClick={requestResume} className={className}>
+      <FileText className="h-4 w-4" aria-hidden="true" />
+      Request my résumé
+    </button>
   );
 }

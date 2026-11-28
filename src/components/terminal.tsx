@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { about, interests, music, person, projects, sections, skills } from "@/data/portfolio";
-import { asset } from "@/lib/utils";
 import { BorderBeam } from "./ui/border-beam";
 import {
   CLOSE_TERMINAL_EVENT,
@@ -10,6 +9,7 @@ import {
   OPEN_PALETTE_EVENT,
   PLAY_MUSIC_EVENT,
   openProject,
+  requestResume,
   scrollToSection,
 } from "@/lib/events";
 
@@ -95,7 +95,7 @@ const COMMANDS: Record<string, string> = {
   interests: "what I do away from the keyboard",
   music: "play my playlist",
   contact: "how to reach me",
-  resume: "open my résumé (PDF)",
+  resume: "request a résumé tailored to your role",
   "github | linkedin | leetcode": "open a profile",
   clear: "clear the screen",
   "ctrl+k": "open the command palette",
@@ -180,8 +180,8 @@ function run(raw: string, history: string[]): React.ReactNode | "CLEAR" {
         </div>
       );
     case "resume":
-      window.open(asset(person.resume), "_blank", "noopener");
-      return <p className="text-muted">opening résumé in a new tab…</p>;
+      requestResume();
+      return <p className="text-muted">opening the résumé request form…</p>;
     case "github":
     case "linkedin":
     case "leetcode":

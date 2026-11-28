@@ -4,6 +4,7 @@ import { useState } from "react";
 import { person } from "@/data/portfolio";
 import { Section } from "./section";
 import { DottedMap } from "./ui/dotted-map";
+import { RequestResumeButton } from "./hero-shortcuts";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -27,6 +28,10 @@ export function Contact() {
         learning and security roles: internships from January to June 2027, and full-time positions
         after I graduate in 2027. Email is the fastest way to reach me.
       </p>
+      <p className="mt-4 max-w-[58ch] text-muted">
+        I don&apos;t post a generic résumé. Tell me the role and I&apos;ll send the version written for it.
+      </p>
+      <RequestResumeButton className="mt-5 inline-flex items-center gap-2 rounded-lg bg-bright px-4 py-2.5 text-[0.9rem] font-medium text-void transition-colors hover:bg-phosphor" />
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
         <a

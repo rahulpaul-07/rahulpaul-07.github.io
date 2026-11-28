@@ -6,12 +6,11 @@ export const person = {
   role: "Computer Science (Cyber Security) undergraduate",
   headline: "Product‑minded engineer.", // non-breaking hyphen keeps it on one line
   summary:
-    "I start from the person a product fails, decide what 'working' means before I build, and ship with the failure modes designed in. Six projects shipped end to end, each with a number that says whether it works.",
+    "I start from the person a product fails, decide what 'working' means before I build, and ship with the failure modes designed in. Seven projects shipped end to end, each with a number that says whether it works.",
   location: "Bengaluru, India",
   status: "Open to APM and engineering roles · 2027",
   email: "rpaul1b78@gmail.com",
   phone: "+91 91631 30524",
-  resume: "/Rahul_Paul_Resume.pdf",
   links: {
     github: "https://github.com/rahulpaul-07",
     linkedin: "https://www.linkedin.com/in/rahul-paul-554225251",
@@ -28,7 +27,7 @@ export const about = [
 export const glance = [
   { k: "Available", v: "Internships Jan – Jun 2027, full-time 2027" },
   { k: "Last role", v: "Project Intern, Samsung PRISM" },
-  { k: "Shipped", v: "6 projects, 5 with live demos" },
+  { k: "Shipped", v: "7 projects, 6 with live demos" },
   { k: "Study", v: "B.E. CSE (Cyber Security), CGPA 9.52" },
   { k: "Writing", v: "Springer Nature book chapter, 2025" },
   { k: "Problem solving", v: "LeetCode Knight, top 6.13%" },
@@ -70,8 +69,9 @@ export const principles = [
   },
   {
     title: "Put it in front of real users early",
-    body: "Saathi interprets delivery directions live across 10 Indian languages. I deployed it myself, a native speaker broke it in a live test, and I fixed it and redeployed.",
-    proof: "10 Indian languages, live-tested",
+    body: "A native Kannada speaker used Saathi live and found seven problems. The worst, a door number 57 reaching the rider as 507 with no warning, got a fix with tests that failed first, deployed the next day. The next live re-test still lost a number, and the README says so.",
+    proof: "7 issues found, 4 fixed, 3 listed openly",
+    project: "saathi",
   },
 ];
 
@@ -141,6 +141,38 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "saathi",
+    name: "Saathi",
+    tagline: "Delivery directions across 10 Indian languages, with the address facts checked rather than trusted to translation",
+    period: "Oct – Nov 2026",
+    size: "lg",
+    image: "/assets/saathi.jpg",
+    lenses: ["product", "engineering", "security"],
+    problem: "A fluent translation can still send a delivery rider to the wrong gate. Numbers and local address words are exactly what machine translation rewrites without anyone noticing: on 90 test turns, plain translation kept only 70% of the address facts.",
+    builtFor: "Delivery riders and customers who don't share a language, offered to a delivery platform as a link with the order, not as a consumer app",
+    decisions: [
+      "Take the facts from what the customer said, not from the translation. Gate, floor, cross, main and landmark appear as large tiles, and the translated audio is only the backup, so the two channels fail independently.",
+      "Never speak an unverified translation. Numbers and address words are held out of the translation and checked when they come back; if one is lost, the rider hears a short fact summary instead.",
+      "Let the rider confirm or question each fact with one tap, and mark a fact that changes (\"gate 4, was gate 2\") instead of silently replacing it.",
+      "Write down what isn't proven. A PRD with launch gates, a pilot experiment design, market sizing and a competitive analysis that names Google Translate's live conversation mode as the main threat. Rider interviews are the first gate before any pilot.",
+    ],
+    points: [
+      "Each turn runs Gnani Prisma speech to text, IndicTrans2 translation on my own server, and Gnani Timbre text to speech. No hosted LLM. Median turn time 2.9 s and p95 4.0 s (n=20, one laptop GPU).",
+      "Masking numbers and address words through translation, with a fact-summary fallback, raised address-fact recall from 0.70 to 0.85 on 90 turns. The speech service's character error rate is 0.067 on 100 real read-speech clips and 0.101 with street noise.",
+      "On a held-out set of 50 synthetic clips across 10 languages, 23 came out with exactly the expected facts on the first pass. The guided demo only replays the 34 that pass after fixes, and the README says that too.",
+      "Privacy and abuse by design: short-lived rooms, no accounts, no stored transcripts, a Content-Security-Policy on every response, a written threat model, and spending guards on the public mode.",
+      "Playwright journey tests across 10 language pairs, failure-injection and load tests, and CI. All 90 ordered language pairs pass a stored-clip replay.",
+    ],
+    metric: { text: "0.70 → 0.85", before: "0.70 → ", from: 0.7, to: 0.85, decimals: 2, label: "address-fact recall, 90 turns" },
+    stack: ["Python", "FastAPI", "IndicTrans2", "Gnani STT / TTS", "TypeScript", "Playwright", "Azure"],
+    links: [
+      { label: "Live app", href: "https://saathi.indiasouthcentral.cloudapp.azure.com/" },
+      { label: "Product docs (PRD, pilot, competition)", href: "https://github.com/rahulpaul-07/saathi/tree/main/docs/product" },
+      { label: "Demo video", href: "https://youtu.be/SPwJ9-t3WUc" },
+      { label: "Source", href: "https://github.com/rahulpaul-07/saathi" },
+    ],
+  },
   {
     id: "recon",
     name: "Three-Way Reconciliation Engine",

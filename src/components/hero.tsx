@@ -1,8 +1,7 @@
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { glance, lenses, person, type Lens } from "@/data/portfolio";
-import { asset } from "@/lib/utils";
 import { LENS_STYLE } from "./lens-tag";
-import { HeroShortcuts } from "./hero-shortcuts";
+import { HeroShortcuts, RequestResumeButton } from "./hero-shortcuts";
 
 export function Hero() {
   return (
@@ -47,15 +46,7 @@ export function Hero() {
               Read the case studies
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a
-              href={asset(person.resume)}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2.5 text-ink transition-colors hover:border-phosphor hover:text-phosphor"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              Résumé
-            </a>
+            <RequestResumeButton className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2.5 text-ink transition-colors hover:border-phosphor hover:text-phosphor" />
           </div>
         </div>
 
